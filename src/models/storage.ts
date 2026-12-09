@@ -300,20 +300,11 @@ export class EntryStorage {
       return a[1].index - b[1].index;
     });
 
-    let i = 0;
-    const newData: { [hash: string]: OTPStorage } = tempEntryArray.reduce(
-      (previous: { [hash: string]: OTPStorage }, entry) => {
-        const mergedData = {
-          ...previous,
-          [entry[0]]: { ...entry[1], index: i },
-        };
-
-        i += 1;
-
-        return mergedData;
-      },
-      {}
-    );
+    const newData: { [hash: string]: OTPStorage } = {};
+    for (let i = 0; i < tempEntryArray.length; i++) {
+      const [hash, storage] = tempEntryArray[i];
+      newData[hash] = { ...storage, index: i };
+    }
 
     return newData;
   }
