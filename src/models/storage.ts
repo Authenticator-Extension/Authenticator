@@ -487,8 +487,14 @@ export class EntryStorage {
         counter: data[hash].counter || 0,
         period: data[hash].period || 30,
         digits: data[hash].digits || 6,
+        // Accept both enum values ("2") and names ("SHA256") from
+        // otpauth:// URLs and JSON backups
         algorithm: rawAlgorithm
-          ? (parseInt(rawAlgorithm) as OTPAlgorithm)
+          ? /^\d+$/.test(String(rawAlgorithm))
+            ? (Number(rawAlgorithm) as OTPAlgorithm)
+            : OTPAlgorithm[
+                String(rawAlgorithm).toUpperCase() as keyof typeof OTPAlgorithm
+              ]
           : OTPAlgorithm.SHA1,
         pinned: data[hash].pinned || false,
         hash: data[hash].hash || hash,
